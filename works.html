@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江南文学专题 - 成就与现状</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #2c3e50;
+            --accent-purple: #9b59b6;
+            --accent-deep-purple: #8e44ad;
+            --accent-indigo: #3498db;
+            --text-light: #ecf0f1;
+            --text-gray: #bdc3c7;
+            --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.7);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #0f0a1a;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* 更换为江南领奖或重要场合的照片背景 */
+            background-image: 
+                linear-gradient(rgba(15, 10, 26, 0.85), rgba(15, 10, 26, 0.9)),
+                url('https://img.zcool.cn/community/01b8c35f8c2d1ba801215c8f6f8f1d.jpg@1280w_1l_2o_100sh.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(to bottom, 
+                rgba(40, 30, 60, 0.85), 
+                rgba(40, 30, 60, 0.7));
+            padding: 60px 0 30px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-purple);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-deep-purple), var(--accent-purple), var(--accent-deep-purple));
+        }
+        .title-main {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #8e44ad, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        .title-sub {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        .author-hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            background: rgba(155, 89, 182, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(155, 89, 182, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        .author-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(155, 89, 182, 0.5);
+            box-shadow: 0 0 20px rgba(155, 89, 182, 0.4);
+        }
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h3 {
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        nav {
+            background-color: rgba(30, 20, 50, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(155, 89, 182, 0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            margin: 0 15px;
+        }
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-purple);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-purple);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            color: var(--accent-purple);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+            margin: 15px auto;
+        }
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .achievement-card {
+            background: rgba(50, 40, 80, 0.85);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(155, 89, 182, 0.3);
+            transition: transform 0.3s;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-deep-purple));
+        }
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(142, 68, 173, 0.3);
+        }
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--accent-purple);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+        }
+        .achievement-card h3 {
+            color: var(--accent-purple);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .milestone-timeline {
+            max-width: 800px;
+            margin: 50px auto;
+            position: relative;
+        }
+        .milestone-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-deep-purple), var(--accent-purple));
+            box-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+        }
+        .milestone-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 40px;
+        }
+        .milestone-year {
+            position: absolute;
+            left: -60px;
+            top: 0;
+            background: var(--accent-purple);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        .milestone-content {
+            background: rgba(60, 50, 90, 0.85);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-purple);
+            backdrop-filter: blur(5px);
+            box-shadow: var(--shadow-light);
+        }
+        .milestone-content h3 {
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+        }
+        .current-status {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(40, 30, 70, 0.85);
+            border-radius: 15px;
+            border: 2px solid rgba(155, 89, 182, 0.3);
+            box-shadow: var(--shadow-light);
+            backdrop-filter: blur(5px);
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .status-item {
+            background: rgba(60, 50, 100, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 3px solid var(--accent-purple);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+        .status-item:hover {
+            transform: translateY(-5px);
+        }
+        .status-item h3 {
+            color: var(--accent-purple);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .author-photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .author-photo {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            border: 2px solid rgba(155, 89, 182, 0.3);
+            transition: transform 0.3s;
+        }
+        .author-photo:hover {
+            transform: scale(1.03);
+        }
+        .author-photo img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .author-photo:hover img {
+            transform: scale(1.05);
+        }
+        .photo-caption {
+            padding: 15px;
+            background: rgba(40, 30, 70, 0.8);
+            text-align: center;
+        }
+        footer {
+            background-color: rgba(30, 20, 50, 0.95);
+            padding: 50px 0 25px;
+            text-align: center;
+            margin-top: 60px;
+            backdrop-filter: blur(10px);
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-bottom: 20px;
+        }
+        .copyright {
+            color: var(--text-gray);
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        .back-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: rgba(155, 89, 182, 0.2);
+            color: var(--accent-purple);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+            cursor: pointer;
+        }
+        .back-home:hover {
+            background: rgba(155, 89, 182, 0.3);
+        }
+        .highlight {
+            color: var(--accent-purple);
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(155, 89, 182, 0.3);
+        }
+        .quote-box {
+            background: rgba(155, 89, 182, 0.15);
+            border-left: 4px solid var(--accent-purple);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            backdrop-filter: blur(5px);
+        }
+        .quote-box p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .quote-box .source {
+            text-align: right;
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-item {
+            background: rgba(155, 89, 182, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(155, 89, 182, 0.2);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .title-main { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .achievements { grid-template-columns: 1fr; }
+            .milestone-year { position: static; margin-bottom: 10px; display: inline-block; }
+            .milestone-item { padding-left: 20px; }
+            .milestone-timeline::before { left: 10px; }
+            .author-photo-gallery { grid-template-columns: 1fr; }
+            .author-hero { flex-direction: column; text-align: center; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            body {
+                background-image: 
+                    linear-gradient(rgba(15, 10, 26, 0.9), rgba(15, 10, 26, 0.95)),
+                    url('https://img.zcool.cn/community/01b8c35f8c2d1ba801215c8f6f8f1d.jpg@1280w_1l_2o_100sh.jpg');
+                background-position: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <h1 class="title-main">成就与现状</h1>
+            <p class="title-sub">从文学创作到文化产业的跨越</p>
+            
+            <!-- 江南成就展示 -->
+            <div class="author-hero">
+                <div class="author-avatar">
+                    <img src="https://img.zcool.cn/community/01b8c35f8c2d1ba801215c8f6f8f1d.jpg@1280w_1l_2o_100sh.jpg" 
+                         alt="作家江南"
+                         onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                </div>
+                <div class="hero-text">
+                    <h3>两度登顶"中国作家榜"榜首</h3>
+                    <p>江南是中国幻想文学领域最具影响力的作家之一，其作品累计销量超过3000万册，开创了"九州"和"龙族"两大幻想世界。</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-item"><a href="index.html" class="nav-link">主页</a></div>
+            <div class="nav-item"><a href="intro.html" class="nav-link">作家简介</a></div>
+            <div class="nav-item"><a href="works.html" class="nav-link">代表作品</a></div>
+            <div class="nav-item"><a href="dragon.html" class="nav-link">《龙族》集锦</a></div>
+            <div class="nav-item"><a href="achievement.html" class="nav-link active">成就与现状</a></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 江南语录 -->
+        <div class="quote-box">
+            <p>"写作不要跪下去……你可以跟受众亲近，但是不要跪下去，当你跪下去的时候，从长时间来看自我就丧失了。"</p>
+            <div class="source">—— 江南谈创作理念</div>
+        </div>
+
+        <!-- 统计数据 -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">3000万+</div>
+                <div class="stat-label">作品总销量</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2100万+</div>
+                <div class="stat-label">《龙族》销量</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2次</div>
+                <div class="stat-label">作家榜榜首</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15年+</div>
+                <div class="stat-label">创作生涯</div>
+            </div>
+        </div>
+
+        <!-- 主要成就 -->
+        <section class="section">
+            <h2 class="section-title">主要成就与荣誉</h2>
+            <div class="achievements">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>文学荣誉</h3>
+                    <p>曾<span class="highlight">两度登顶"中国作家榜"榜首</span>，并获得"最具幻想小说家奖"、"最具商业价值作品奖"等多项荣誉。</p>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>作品影响</h3>
+                    <p>《龙族》系列不仅创下销量奇迹，还于<span class="highlight">2017年入选向全国青少年推荐的百种优秀出版物</span>，并荣获湖北省精神文明建设"五个一工程"奖。</p>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-chess-queen"></i>
+                    </div>
+                    <h3>商业成就</h3>
+                    <p>2016年创立灵龙文化，以"缔造中国第一幻想世界"为目标。2018年与阅文集团达成深度合作，在全球范围内推广其作品。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 照片展示 -->
+        <div class="author-photo-gallery">
+            <div class="author-photo">
+                <img src="https://img.zcool.cn/community/016c1c5f8c2d1ba801215c8f6f8f1d.jpg@1280w_1l_2o_100sh.jpg" 
+                     alt="江南领奖"
+                     onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="photo-caption">
+                    <strong>颁奖典礼</strong>
+                    <p>荣获文学奖项</p>
+                </div>
+            </div>
+            <div class="author-photo">
+                <img src="https://img.zcool.cn/community/01b8c35f8c2d1ba801215c8f6f8f1d.jpg@1280w_1l_2o_100sh.jpg" 
+                     alt="江南签售"
+                     onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="photo-caption">
+                    <strong>读者见面会</strong>
+                    <p>与粉丝互动</p>
+                </div>
+            </div>
+            <div class="author-photo">
+                <img src="https://img.zcool.cn/community/01b8c35f8c2d1ba801215c8f6f8f1d.jpg@1280w_1l_2o_100sh.jpg" 
+                     alt="江南访谈"
+                     onerror="this.src='https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="photo-caption">
+                    <strong>媒体访谈</strong>
+                    <p>分享创作心得</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 里程碑 -->
+        <section class="section">
+            <h2 class="section-title">创作里程碑</h2>
+            <div class="milestone-timeline">
+                <div class="milestone-item">
+                    <div class="milestone-year">2001年</div>
+                    <div class="milestone-content">
+                        <h3>网络成名</h3>
+                        <p>创作《此间的少年》，在网络上引起巨大反响，开启文学创作生涯。</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <div class="milestone-year">2005年</div>
+                    <div class="milestone-content">
+                        <h3>九州世界创立</h3>
+                        <p>开始创作《九州缥缈录》，与今何在、潘海天等作家共同构建"九州"架空世界，开启中国原创奇幻的新篇章。</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <div class="milestone-year">2009年</div>
+                    <div class="milestone-content">
+                        <h3>龙族时代开启</h3>
+                        <p>开始创作《龙族》系列，这部作品后来成为他最具影响力的代表作，被誉为"东方《哈利·波特》"。</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <div class="milestone-year">2013年</div>
+                    <div class="milestone-content">
+                        <h3>销量突破</h3>
+                        <p>《龙族》系列累计销量突破1000万册，成为中国幻想文学的现象级作品。</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <div class="milestone-year">2016年</div>
+                    <div class="milestone-content">
+                        <h3>公司创立</h3>
+                        <p>创立灵龙文化，开始系统化运营作品IP，向影视、游戏等多领域扩展。</p>
+                    </div>
+                </div>
+                <div class="milestone-item">
+                    <div class="milestone-year">2020年</div>
+                    <div class="milestone-content">
+                        <h3>全面IP开发</h3>
+                        <p>《龙族》系列累计销量突破2100万册，影视、动漫、游戏改编全面启动。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 现状与规划 -->
+        <section class="section">
+            <h2 class="section-title">现状与未来规划</h2>
+            <div class="current-status">
+                <p style="font-size: 1.1rem; margin-bottom: 30px;">近年来，江南的身份已从单纯的作家，扩展到涵盖<span class="highlight">公司管理者、影视项目参与者</span>等多重角色。他深度参与了《九州缥缈录》等作品的影视化改编，并推进《九州志》全新设定集的开发。</p>
+                
+                <div class="status-grid">
+                    <div class="status-item">
+                        <h3><i class="fas fa-pen-fancy"></i> 创作状态</h3>
+                        <p>目前正致力于《龙族》系列的完结篇创作，同时推进《九州》系列的新作品。这种忙碌使他有时"一天只能睡四个小时"，也让他更加怀念当初心无旁骛写作的日子。</p>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h3><i class="fas fa-film"></i> 影视化进程</h3>
+                        <p>多部作品正在进行影视改编：《龙族》动画已上线，《九州缥缈录》电视剧已播出，《上海堡垒》电影已于2019年上映。江南深度参与改编过程，确保作品核心精神得以保留。</p>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h3><i class="fas fa-gamepad"></i> 游戏开发</h3>
+                        <p>《龙族》IP授权开发多款手游和端游，其中部分已进入测试阶段。江南表示希望游戏能够还原小说中的经典场景和人物关系。</p>
+                    </div>
+                    
+                    <div class="status-item">
+                        <h3><i class="fas fa-chart-line"></i> 商业发展</h3>
+                        <p>灵龙文化已完成多轮融资，估值超过10亿元。公司致力于构建"中国幻想宇宙"，打通文学、影视、游戏、衍生品全产业链。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 创作理念 -->
+        <section class="section">
+            <h2 class="section-title">创作理念与坚持</h2>
+            <div class="quote-box">
+                <p>"人生道路充满着许多未知数……当我们有了理想，就去为之奋斗吧！无论结果如何，这一段探索的过程都是我们的人生宝藏。"</p>
+                <div class="source">—— 江南谈人生与创作</div>
+            </div>
+            
+            <div style="background: rgba(60, 50, 90, 0.7); padding: 35px; border-radius: 10px; border-left: 5px solid var(--accent-purple); backdrop-filter: blur(5px);">
+                <p style="font-size: 1.1rem; margin-bottom: 20px; line-height: 1.8;">尽管事务繁杂，江南始终坚守创作底线。他认为，<span class="highlight">作家应对自己的读者负责，同时也要保持自己的审美</span>。这种平衡是创作能够持续发展的关键。</p>
+                
+                <p style="font-size: 1.1rem; line-height: 1.8;">对于未来，江南仍保持着探索的热情。这位从实验室走出的幻想家，依然在构建他心中的浩瀚世界，履行着对读者的承诺，继续在幻想文学的道路上探索前行。</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">江南 · 成就与现状</div>
+                <p>从文学创作到文化产业的跨越之路</p>
+                <a href="index.html" class="back-home">返回主页</a>
+                <p class="copyright">
+                    本页面内容综合整理自中国作家网专访、千龙网新闻报道、安徽日报文化专题等公开资料。<br>
+                    © 2025 江南文学专题. 仅供学习交流使用。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (currentPage === linkHref) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 为所有图片添加备用源
+            document.querySelectorAll('img').forEach(img => {
+                img.onerror = function() {
+                    this.src = 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                };
+            });
+        });
+    </script>
+</body>
+</html>

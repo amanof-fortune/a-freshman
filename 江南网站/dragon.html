@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江南文学专题 - 《龙族》集锦</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent-red: #c0392b;
+            --accent-dark-red: #8b0000;
+            --accent-black: #1a1a1a;
+            --text-light: #ecf0f1;
+            --text-gray: #bdc3c7;
+            --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.7);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 0, 0, 0.9), rgba(10, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(to bottom, rgba(30, 0, 0, 0.95), rgba(30, 0, 0, 0.7));
+            padding: 60px 0 30px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-red);
+            position: relative;
+            overflow: hidden;
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #8b0000, #c0392b, #8b0000);
+        }
+        .title-main {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #8b0000, #c0392b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 3px;
+        }
+        .title-sub {
+            font-size: 1.3rem;
+            color: #e0a0a0;
+            font-weight: 300;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .dragon-icon {
+            font-size: 4rem;
+            color: var(--accent-red);
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        nav {
+            background-color: rgba(20, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(192, 57, 43, 0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            margin: 0 15px;
+        }
+        .nav-link {
+            color: #e0a0a0;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-red);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-red);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            color: var(--accent-red);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            margin: 15px auto;
+        }
+        .quotes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .quote-card {
+            background: rgba(40, 10, 10, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            border-top: 3px solid var(--accent-red);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(192, 57, 43, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .quote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.4);
+        }
+        .quote-card:nth-child(2n) {
+            border-top-color: #8b0000;
+        }
+        .quote-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #f8f9fa;
+            position: relative;
+            z-index: 1;
+        }
+        .quote-source {
+            text-align: right;
+            color: #e0a0a0;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .character-section {
+            margin-top: 60px;
+        }
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .character-card {
+            background: rgba(30, 10, 10, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(192, 57, 43, 0.3);
+            transition: transform 0.3s;
+        }
+        .character-card:hover {
+            transform: translateY(-5px);
+        }
+        .character-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .character-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(30, 10, 10, 0.9), transparent);
+        }
+        .character-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .character-content {
+            padding: 25px;
+        }
+        .character-name {
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(192, 57, 43, 0.3);
+            padding-bottom: 10px;
+        }
+        .character-desc {
+            color: #d0d0d0;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: rgba(20, 0, 0, 0.95);
+            padding: 50px 0 25px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            margin-bottom: 20px;
+        }
+        .copyright {
+            color: #e0a0a0;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        .back-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: rgba(192, 57, 43, 0.2);
+            color: var(--accent-red);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: 1px solid rgba(192, 57, 43, 0.3);
+        }
+        .back-home:hover {
+            background: rgba(192, 57, 43, 0.3);
+        }
+        .dragon-fire {
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, transparent, #c0392b, #8b0000, #c0392b, transparent);
+            margin: 40px 0;
+            border-radius: 10px;
+            animation: fire-glow 3s infinite alternate;
+        }
+        @keyframes fire-glow {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.8; }
+        }
+        @media (max-width: 768px) {
+            .title-main { font-size: 2.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .quotes-container { grid-template-columns: 1fr; }
+            .character-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="dragon-icon">
+                <i class="fas fa-dragon"></i>
+            </div>
+            <h1 class="title-main">龙 族</h1>
+            <p class="title-sub">"让我们穿越最深的地狱，然后直抵天堂！"</p>
+            <p style="color: #c0a0a0; max-width: 800px; margin: 20px auto;">东方幻想文学的里程碑，一代人的青春记忆</p>
+        </div>
+    </header>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-item"><a href="index.html" class="nav-link">主页</a></div>
+            <div class="nav-item"><a href="intro.html" class="nav-link">作家简介</a></div>
+            <div class="nav-item"><a href="works.html" class="nav-link">代表作品</a></div>
+            <div class="nav-item"><a href="dragon.html" class="nav-link active">《龙族》集锦</a></div>
+            <div class="nav-item"><a href="achievement.html" class="nav-link">成就与现状</a></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 经典语录 -->
+        <section class="section">
+            <h2 class="section-title">经典语录</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #e0a0a0;">《龙族》之所以打动无数读者，除了宏大的设定，更在于那些直击人心的细腻描写和角色间深刻的情感羁绊。</p>
+            
+            <div class="dragon-fire"></div>
+            
+            <div class="quotes-container">
+                <div class="quote-card">
+                    <p class="quote-text">"人生是一场很长的旅行，开始的时候你会做加法，把很多东西背在身上，后来你会做减法，减到最后，剩下的唯一的一件东西，就是最重要的。"</p>
+                    <p class="quote-source">—— 关于孤独与成长</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"夏弥寄生楚子航，究竟是为了君临天下，还是守护师兄？"</p>
+                    <p class="quote-source">—— 楚子航与夏弥（耶梦加得）的复杂羁绊</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"诺诺给了绘梨衣一个懦弱的sakura，而绘梨衣却还了诺诺一个敢用手接昆古尼尔的怪兽。"</p>
+                    <p class="quote-source">—— 路明非与绘梨衣的遗憾与付出</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"让我们穿越最深的地狱，然后直抵天堂！"</p>
+                    <p class="quote-source">—— 路明非的豪情宣言</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"混血种才需要黄金瞳，王只需要端坐在王座上！"</p>
+                    <p class="quote-source">—— 关于力量与位格</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"那个叫绘梨衣的女孩，直到生命最后都在喊着路明非的假名'Sakura'。这成为无数读者心中的'意难平'。"</p>
+                    <p class="quote-source">—— 永恒的遗憾</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"你以为她是公主她拥有全世界，可她以为她只拥有你和她的玩具们。"</p>
+                    <p class="quote-source">—— 绘梨衣的单纯世界</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">"命运这种东西，生来就是要被踏于足下的，如果你还未有力量反抗它，只需怀着勇气等待。"</p>
+                    <p class="quote-source">—— 楚子航的生存哲学</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要角色 -->
+        <section class="section character-section">
+            <h2 class="section-title">主要角色</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-img">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="路明非">
+                    </div                    <div class="character-content">
+                        <h3 class="character-name">路明非</h3>
+                        <p class="character-desc">《龙族》主角，一个普通的"衰小孩"，意外进入卡塞尔学院。表面废柴实则拥有罕见的S级血统，内心孤独而敏感，在成长中逐渐发现自己肩负的使命。</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="楚子航">
+                    </div>
+                    <div class="character-content">
+                        <h3 class="character-name">楚子航</h3>
+                        <p class="character-desc">卡塞尔学院狮心会会长，拥有A级血统的精英。冷静强大，背负着父亲死亡的秘密，与夏弥（龙王耶梦加得）有着复杂的情感纠葛。</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-img">
+                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="绘梨衣">
+                    </div>
+                    <div class="character-content">
+                        <h3 class="character-name">上杉绘梨衣</h3>
+                        <p class="character-desc">蛇岐八家上杉家家主，拥有极高的龙族血统但心智如孩童。不能正常说话，依赖字条交流。深爱路明非，结局悲剧，是读者心中的"意难平"。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 名场面回顾 -->
+        <section class="section">
+            <h2 class="section-title">经典名场面</h2>
+            <div style="background: rgba(50, 15, 15, 0.7); padding: 30px; border-radius: 10px; margin-top: 30px;">
+                <h3 style="color: var(--accent-red); margin-bottom: 20px; font-size: 1.5rem;">1. 路明非的"不要死"</h3>
+                <p style="color: #f0f0f0; margin-bottom: 25px; line-height: 1.7;">在对抗青铜与火之王诺顿时，路明非第一次使用言灵"不要死"，拯救了重伤的诺诺。这一刻标志着他从被动接受命运到主动掌握力量的转变。</p>
+                
+                <h3 style="color: var(--accent-red); margin-bottom: 20px; font-size: 1.5rem;">2. 楚子航与夏弥的最终对决</h3>
+                <p style="color: #f0f0f0; margin-bottom: 25px; line-height: 1.7;">北京地铁尼伯龙根中的决战，楚子航面对身为龙王耶梦加得的夏弥。这场战斗不仅是力量的较量，更是情感与立场的残酷撕裂。</p>
+                
+                <h3 style="color: var(--accent-red); margin-bottom: 20px; font-size: 1.5rem;">3. 绘梨衣的东京之旅</h3>
+                <p style="color: #f0f0f0; margin-bottom: 25px; line-height: 1.7;">绘梨衣与路明非在东京的逃亡之旅，是她生命中最快乐的时光。她像普通女孩一样享受游乐园、美食和约会，却不知悲剧即将来临。</p>
+                
+                <h3 style="color: var(--accent-red); margin-bottom: 20px; font-size: 1.5rem;">4. 路明非四分之一生命的交易</h3>
+                <p style="color: #f0f0f0; line-height: 1.7;">为了获得力量拯救同伴，路明非多次与路鸣泽交易，付出四分之一生命。每一次交易都是他成长与牺牲的见证。</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">龙族 · 经典集锦</div>
+                <p>热血、孤独与成长的诗篇</p>
+                <a href="index.html" class="back-home">返回主页</a>
+                <p class="copyright">
+                    本页面内容精选自《龙族》系列作品及相关书评。<br>
+                    © 2025 江南文学专题. 仅供学习交流使用。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (currentPage === linkHref) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

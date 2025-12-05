@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江南文学专题 - 作家简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #2c3e50;
+            --primary-light: #34495e;
+            --accent-blue: #3498db;
+            --accent-teal: #1abc9c;
+            --text-light: #ecf0f1;
+            --text-gray: #bdc3c7;
+            --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.7);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #0a0e14;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 14, 20, 0.9), rgba(10, 14, 20, 0.9)),
+                url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(to bottom, rgba(25, 40, 60, 0.95), rgba(25, 40, 60, 0.7));
+            padding: 60px 0 30px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal), var(--accent-blue));
+        }
+        .title-main {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #3498db, #1abc9c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        .title-sub {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        nav {
+            background-color: rgba(20, 30, 45, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            margin: 0 15px;
+        }
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-blue);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-blue);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            color: var(--accent-blue);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            margin: 15px auto;
+        }
+        .intro-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .intro-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            border: 2px solid rgba(52, 152, 219, 0.3);
+        }
+        .intro-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        .intro-img:hover img {
+            transform: scale(1.03);
+        }
+        .intro-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .highlight-box {
+            background: rgba(26, 188, 156, 0.1);
+            border-left: 4px solid var(--accent-teal);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-teal));
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .timeline-content {
+            background: rgba(30, 45, 65, 0.8);
+            padding: 25px;
+            border-radius: 10px;
+            width: calc(50% - 40px);
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 40px;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 40px;
+        }
+        .timeline-year {
+            position: absolute;
+            top: 20px;
+            background: var(--accent-blue);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1;
+        }
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: calc(50% - 55px);
+        }
+        .timeline-item:nth-child(even) .timeline-year {
+            left: calc(50% - 55px);
+        }
+        .timeline-content h3 {
+            color: var(--accent-teal);
+            margin-bottom: 10px;
+        }
+        footer {
+            background-color: rgba(20, 30, 45, 0.95);
+            padding: 50px 0 25px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+        .copyright {
+            color: var(--text-gray);
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        .back-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--accent-blue);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        .back-home:hover {
+            background: rgba(52, 152, 219, 0.3);
+        }
+        @media (max-width: 768px) {
+            .title-main { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-content { width: calc(100% - 70px); margin-left: 70px !important; }
+            .timeline-year { left: 15px !important; right: auto !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <h1 class="title-main">作家简介</h1>
+            <p class="title-sub">从化学实验室到文学殿堂的幻想巨匠</p>
+        </div>
+    </header>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-item"><a href="index.html" class="nav-link">主页</a></div>
+            <div class="nav-item"><a href="intro.html" class="nav-link active">作家简介</a></div>
+            <div class="nav-item"><a href="works.html" class="nav-link">代表作品</a></div>
+            <div class="nav-item"><a href="dragon.html" class="nav-link">《龙族》集锦</a></div>
+            <div class="nav-item"><a href="achievement.html" class="nav-link">成就与现状</a></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 简介 -->
+        <section class="section">
+            <h2 class="section-title">江南：杨治</h2>
+            <div class="intro-content">
+                <div class="intro-img">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="江南作品意境图">
+                </div>
+                <div class="intro-text">
+                    <p>江南，本名<strong>杨治</strong>，1977年出生于安徽合肥。他自幼理科成绩优异，成功考入北京大学化学系。大学毕业后，他远赴美国华盛顿大学深造。然而，在异国他乡，出于对写作的强烈冲动和对"一眼看到头的生活"的抗拒，他做出了一个改变人生的决定：放弃攻读博士学位，回国专职写作。</p>
+                    <div class="highlight-box">
+                        <p>他曾表示，写作对他而言"是一种原始冲动，你很难抗拒"。如今，江南已成为中国幻想文学领域的代表人物，其作品以情节多变、热血励志、文字细腻见长。他的《龙族》系列被称为"东方《哈利·波特》"，累计销量超过2100万册；他构建的"九州"世界，被誉为中国第一个完整的东方幻想架空世界。</p>
+                    </div>
+                    <p>江南的创作常常预先构思好故事的结尾，然后逆向推导整个情节。他笔下的人物，无论是衰小孩路明非，还是少年英雄吕归尘，都带有强烈的孤独感与宿命感，在宏大的幻想背景下探讨个人的成长、抉择与情感，极易引发读者共鸣。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成长历程 -->
+        <section class="section">
+            <h2 class="section-title">成长历程与创作之路</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1977年</div>
+                    <div class="timeline-content">
+                        <h3>出生与早年</h3>
+                        <p>出生于安徽合肥，从小展现出优异的理科天赋，但对文学和故事有着浓厚的兴趣。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1995年</div>
+                    <div class="timeline-content">
+                        <h3>考入北京大学</h3>
+                        <p>凭借优异的理科成绩考入北京大学化学系，开始大学生活。在校期间开始尝试文学创作。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1999年</div>
+                    <div class="timeline-content">
+                        <h3>赴美留学</h3>
+                        <p>大学毕业后赴美国华盛顿大学深造，攻读化学相关专业。在异国他乡开始反思人生道路。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2001年</div>
+                    <div class="timeline-content">
+                        <h3>创作转折点</h3>
+                        <p>在美国期间创作《此间的少年》，以金庸武侠人物为基础，讲述"汴京大学"里的青春校园故事，开始在网络上崭露头角。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2002年</div>
+                    <div class="timeline-content">
+                        <h3>放弃博士学位</h3>
+                        <p>做出人生重要决定：放弃在美国攻读博士学位的机会，回国专职从事写作事业。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2005年</div>
+                    <div class="timeline-content">
+                        <h3>九州世界诞生</h3>
+                        <p>开始创作《九州缥缈录》，与今何在、潘海天等作家共同构建"九州"架空世界，开启中国原创奇幻的新篇章。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2009年</div>
+                    <div class="timeline-content">
+                        <h3>龙族时代开启</h3>
+                        <p>开始创作《龙族》系列，这部作品后来成为他最具影响力的代表作，被誉为"东方《哈利·波特》"。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2016年</div>
+                    <div class="timeline-content">
+                        <h3>创立灵龙文化</h3>
+                        <p>创立灵龙文化，以"缔造中国第一幻想世界"为目标，开始系统化运营作品IP。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 创作理念 -->
+        <section class="section">
+            <h2 class="section-title">创作理念与风格</h2>
+            <div class="intro-text">
+                <p>江南的创作理念可以用"宏大叙事下的个体关怀"来概括。他的作品虽然构建了庞大的幻想世界，但核心始终聚焦于个体人物的成长、情感与命运。</p>
+                <div class="highlight-box">
+                    <p><strong>逆向创作法</strong>：江南有一个独特的创作习惯——先构思好故事的结尾，然后逆向推导整个情节发展。在创作《九州·商博良》时，他就采用了这种方法，先写出了角色离开的尾声，再回头构建整个故事。</p>
+                </div>
+                <p><strong>孤独感与宿命感</strong>：江南笔下的人物常常带有强烈的孤独感和宿命感。无论是《龙族》中路明非的"衰小孩"形象，还是《九州缥缈录》中吕归尘背负的家国命运，都体现了作者对个体在宏大命运面前挣扎与成长的深刻思考。</p>
+                <p><strong>青春叙事</strong>：尽管作品多为幻想题材，但江南最擅长的是青春叙事。他的故事内核往往是少年少女的成长、友情、爱情与抉择，这使得他的作品能够引起年轻读者的强烈共鸣。</p>
+                <p><strong>文学性与商业性的平衡</strong>：江南曾表示："写作不要跪下去……你可以跟受众亲近，但是不要跪下去，当你跪下去的时候，从长时间来看自我就丧失了。"他认为作家应对自己的读者负责，同时也要保持自己的审美。</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">江南 · 作家简介</div>
+                <p>从化学实验室到文学殿堂的奇幻之旅</p>
+                <a href="index.html" class="back-home">返回主页</a>
+                <p class="copyright">
+                    本页面内容综合整理自中国作家网专访、千龙网新闻报道等公开资料。<br>
+                    © 2025 江南文学专题. 仅供学习交流使用。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (currentPage === linkHref) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
